@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1f2d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Flag Trainer</title>
+<style>
+:root{--bg:#0d1f2d;--sf:#16313f;--tx:#e8f1f2;--mu:#8fa9b3;--ac:#f2c94c;--ok:#5fd0a0;--no:#ff7a6b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;min-height:100vh;max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 28px)}
+button,select,input,textarea{font:inherit;color:inherit;border:0;border-radius:14px;padding:12px;background:var(--sf)}
+button{cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 6px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:5px 0;scrollbar-width:none;align-items:center}
+.row button,.row select{white-space:nowrap;padding:8px 14px;border-radius:20px;flex:none}
+.on{background:var(--ac)!important;color:#10242f}
+.ck{box-shadow:inset 0 0 0 2px var(--ok)}
+.info{color:var(--mu);font-size:14px;margin:4px 2px}
+.bar{height:6px;background:var(--sf);border-radius:3px;margin:6px 2px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.card{background:var(--sf);border-radius:22px;padding:18px 14px;text-align:center;margin:12px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fl{width:78%;max-width:300px;border-radius:6px;box-shadow:0 2px 10px #0006;margin:6px 0}
+.fl.s{width:150px}
+.nm{font-size:28px;font-weight:700;margin-top:6px}
+.sub{color:var(--mu)}.sm{font-size:13px;margin-top:6px}
+.tag{margin:8px 0;font-weight:600}.t1{color:var(--ok)}.t0{color:var(--no)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g button{padding:18px;font-weight:600;font-size:17px}
+.yes{background:var(--ok)!important;color:#06241a}.no{background:var(--no)!important;color:#2c0b07}
+.og{display:grid;gap:10px}.og button{padding:16px;font-size:17px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg button{padding:10px}.fo{width:100%;border-radius:5px;display:block}
+.nx{width:100%;background:var(--ac)!important;color:#10242f;font-weight:700;font-size:18px;padding:16px;margin-top:6px}
+input{width:100%;margin-bottom:10px;font-size:18px}
+.ban{background:var(--ok);color:#06241a;border-radius:14px;padding:12px;margin:10px 0 0;text-align:center;font-weight:600}
+.mp{width:100%;background:#0a1823;border-radius:12px;margin-top:8px;touch-action:manipulation}
+.mp path{fill:#2b5266;stroke:#0a1823;stroke-width:.3}.mp .bg{fill:#1b3646}
+.mp circle{stroke:rgba(0,0,0,0);fill:#8fb8c9}
+.mp .hl{fill:var(--ac)!important}.mp .ok{fill:var(--ok)!important}.mp .bad{fill:var(--no)!important}
+#sh{position:fixed;inset:0;background:#000b;overflow:auto;z-index:5}
+.shi{background:var(--bg);max-width:520px;margin:20px auto;border-radius:20px;padding:18px;display:grid;gap:10px}
+.shi label{display:grid;gap:4px;color:var(--mu)}.shi select{width:100%;color:var(--tx)}
+.shi h4{margin-top:8px}textarea{width:100%;height:70px}
+.chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{display:flex;gap:6px;align-items:center;color:var(--tx)}
+#ss{color:var(--mu);font-size:14px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="top"><b>Flag Trainer</b><button onclick="op()">Menu</button></div>
+<div class="row" id="tabs"></div><div class="row" id="stg"></div>
+<div id="app"></div>
+<div id="sh" hidden><div class="shi">
+<h3>Menu</h3>
+<label>Country names in<select id="sl" onchange="S.l=this.value;sv();render()"></select></label>
+<label>Practice mode<select id="sm" onchange="S.m=this.value;sv();pick();render()">
+<option value="f">Flashcards (I know / Don't know)</option><option value="n">Pick the name</option><option value="p">Pick the flag</option><option value="c">Pick the capital</option><option value="t">Type the name</option><option value="m">Find it on the map</option></select></label>
+<label>Stage order<select id="so" onchange="S.o=this.value;S.s=0;sv();pick();render()"><option value="r">By region (neighbours together)</option><option value="a">A to Z</option></select></label>
+<div>Continents in Mixed</div><div class="chk" id="sc"></div>
+<button onclick="S.seed=Math.random()*1e9|0;S.s=0;sv();pick();render()">Reshuffle Mixed stages</button>
+<h4>Progress</h4><div id="ss"></div>
+<h4>Backup</h4><textarea id="bk" placeholder="Export fills this box. Paste a backup and press Import."></textarea>
+<div class="g"><button onclick="exp()">Export</button><button onclick="imp()">Import</button></div>
+<button onclick="rst()">Reset all progress</button>
+<button class="nx" onclick="$('sh').hidden=true">Close</button>
+</div></div>
+<script src="data.js"></script><script src="flags.js"></script><script src="app.js"></script>
+</body></html>
