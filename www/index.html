@@ -14,8 +14,8 @@ button{cursor:pointer}
 .bar{height:6px;background:var(--sf);border-radius:3px;margin:6px 2px 0;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok)}
 .card{background:var(--sf);border-radius:22px;padding:18px 14px;text-align:center;margin:12px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
-.fl{width:78%;max-width:300px;border-radius:6px;box-shadow:0 2px 10px #0006;margin:6px 0}
-.fl.s{width:150px}
+.fl{width:min(78%,44vh);aspect-ratio:4/3;height:auto;border-radius:6px;box-shadow:0 2px 10px #0006;margin:6px 0}
+.fl.s{width:min(150px,30vh)}
 .nm{font-size:28px;font-weight:700;margin-top:6px}
 .sub{color:var(--mu)}.sm{font-size:13px;margin-top:6px}
 .tag{margin:8px 0;font-weight:600}.t1{color:var(--ok)}.t0{color:var(--no)}
@@ -27,7 +27,7 @@ button{cursor:pointer}
 .nx{width:100%;background:var(--ac)!important;color:#10242f;font-weight:700;font-size:18px;padding:16px;margin-top:6px}
 input{width:100%;margin-bottom:10px;font-size:18px}
 .ban{background:var(--ok);color:#06241a;border-radius:14px;padding:12px;margin:10px 0 0;text-align:center;font-weight:600}
-.mp{width:100%;background:#0a1823;border-radius:12px;margin-top:8px;touch-action:manipulation}
+.mw{position:relative;margin-top:8px;width:100%}.mp{width:100%;display:block;background:#0a1823;border-radius:12px;touch-action:none;cursor:grab}
 .mp path{fill:#2b5266;stroke:#0a1823;stroke-width:.3}.mp .bg{fill:#1b3646}
 .mp circle{stroke:rgba(0,0,0,0);fill:#8fb8c9}
 .mp .hl{fill:var(--ac)!important}.mp .ok{fill:var(--ok)!important}.mp .bad{fill:var(--no)!important}
@@ -38,6 +38,17 @@ input{width:100%;margin-bottom:10px;font-size:18px}
 .chk{display:flex;flex-wrap:wrap;gap:8px}.chk label{display:flex;gap:6px;align-items:center;color:var(--tx)}
 #ss{color:var(--mu);font-size:14px}
 [hidden]{display:none!important}
+.rv .l,.rv .r{width:100%}
+.hi{outline:3px solid var(--ac)}.kn{opacity:.5;margin-right:10px;font-size:13px}
+.idk{width:100%;background:transparent;border:1px solid var(--mu);color:var(--mu);margin-top:10px}
+.zc{position:absolute;right:8px;top:8px;display:grid;gap:6px}.zc button{padding:6px 11px;border-radius:10px;background:#16313fdd}
+.mp .ring{fill:none;stroke:var(--ac);stroke-width:2.5;vector-effect:non-scaling-stroke;pointer-events:none;animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.3}}
+.sim{margin-top:6px}.sr{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.sr div{display:grid;gap:3px;justify-items:center;font-size:12px;width:78px}.ft{width:64px;border-radius:3px}
+.sp{padding:2px 10px;font-size:18px;vertical-align:middle;border-radius:10px}
+@media(min-width:860px){body{max-width:1040px}.card{margin:8px 0}.rv{flex-direction:row;align-items:flex-start;gap:18px}.rv .l{flex:0 0 42%}.rv .r{flex:1}
+.og{grid-template-columns:1fr 1fr}.fg{grid-template-columns:repeat(4,1fr)}.g{max-width:640px;margin:auto}.nx,.idk{max-width:640px;display:block;margin-left:auto;margin-right:auto}.mp{max-height:60vh}}
 </style></head><body>
 <div class="top"><b>Flag Trainer</b><button onclick="op()">Menu</button></div>
 <div class="row" id="tabs"></div><div class="row" id="stg"></div>
@@ -50,7 +61,7 @@ input{width:100%;margin-bottom:10px;font-size:18px}
 <label>Stage order<select id="so" onchange="S.o=this.value;S.s=0;sv();pick();render()"><option value="r">By region (neighbours together)</option><option value="a">A to Z</option></select></label>
 <div>Continents in Mixed</div><div class="chk" id="sc"></div>
 <button onclick="S.seed=Math.random()*1e9|0;S.s=0;sv();pick();render()">Reshuffle Mixed stages</button>
-<h4>Progress</h4><div id="ss"></div>
+<div class="info">Keys: → or Enter = next. Flashcards: ← don't know, → know. Choices: 1-4, or arrows then Enter. I = I don't know. S = say the name. + / − zoom the map, arrows move it (map mode). [ and ] = previous / next stage.</div><h4>Progress</h4><div id="ss"></div>
 <h4>Backup</h4><textarea id="bk" placeholder="Export fills this box. Paste a backup and press Import."></textarea>
 <div class="g"><button onclick="exp()">Export</button><button onclick="imp()">Import</button></div>
 <button onclick="rst()">Reset all progress</button>
