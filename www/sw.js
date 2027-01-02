@@ -1,4 +1,4 @@
-const V='ft-1798764966621',F=["./","index.html","app.js","data.js","flags.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+const V='ft-1798868507808',F=["./","index.html","app.js","data.js","flags.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});

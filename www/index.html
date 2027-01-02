@@ -56,6 +56,7 @@ input{width:100%;margin-bottom:10px;font-size:18px}
 <div id="sh" hidden><div class="shi">
 <h3>Menu</h3>
 <label>Country names in<select id="sl" onchange="S.l=this.value;sv();render()"></select></label>
+<label>Also show names in<select id="sl2" onchange="S.l2=this.value;sv();render()"></select></label>
 <label>Practice mode<select id="sm" onchange="S.m=this.value;sv();pick();render()">
 <option value="f">Flashcards (I know / Don't know)</option><option value="n">Pick the name</option><option value="p">Pick the flag</option><option value="c">Pick the capital</option><option value="t">Type the name</option><option value="m">Find it on the map</option></select></label>
 <label>Stage order<select id="so" onchange="S.o=this.value;S.s=0;sv();pick();render()"><option value="r">By region (neighbours together)</option><option value="a">A to Z</option></select></label>
